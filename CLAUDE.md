@@ -9,7 +9,7 @@ Vor Änderungen lesen:
 
 ## Stand
 
-Geprüft: `mvn clean verify` mit JDK 17, 21 und 25 (Jenkins 2.492.3, Bitbucket Server Integration 6.0.2) einschließlich Enforcer und SpotBugs, 25 Tests (8 Filterlogik, 3 Eingabeprüfung, 4 mit Jenkins-Instanz für Registrierung und Formular, 4 mit vollständigen Scans gegen einen simulierten Bitbucket Server, auch für alternde Branches, 6 generierte aus `InjectedTest`). Mit JDK 27 bricht der Build im `maven-license-plugin` ab („Unsupported class file major version 71“).
+Geprüft: `mvn clean verify` mit JDK 17, 21 und 25 (Jenkins 2.492.3, Bitbucket Server Integration 6.0.2) einschließlich Enforcer und SpotBugs, 26 Tests (8 Filterlogik, 3 Eingabeprüfung, 5 mit Jenkins-Instanz für Registrierung, Formular und Anzeige im Plugin-Manager, 4 mit vollständigen Scans gegen einen simulierten Bitbucket Server, auch für alternde Branches, 6 generierte aus `InjectedTest`). Mit JDK 27 bricht der Build im `maven-license-plugin` ab („Unsupported class file major version 71“).
 
 Das `Jenkinsfile` lief in einer Jenkins-Testinstanz unter macOS mit Git-Checkout, je einmal erfolgreich und mit fehlschlagendem Test.
 

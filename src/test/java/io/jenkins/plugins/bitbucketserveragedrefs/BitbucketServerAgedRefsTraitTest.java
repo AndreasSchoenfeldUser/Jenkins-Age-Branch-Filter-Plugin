@@ -5,6 +5,7 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import com.atlassian.bitbucket.jenkins.internal.scm.BitbucketSCMSource;
+import hudson.PluginWrapper;
 import hudson.model.Items;
 import java.util.List;
 import jenkins.branch.BranchSource;
@@ -30,6 +31,15 @@ public class BitbucketServerAgedRefsTraitTest {
         assertTrue(source.getTraitsDescriptorLists().stream()
                 .anyMatch(list -> list.stream()
                         .anyMatch(d -> d instanceof BitbucketServerAgedRefsTrait.DescriptorImpl)));
+    }
+
+    /** Name und Link stammen aus der {@code pom.xml} und stehen in Jenkins unter „Installed plugins“. */
+    @Test
+    public void pluginManagerShowsNameAndRepository() {
+        PluginWrapper plugin = j.jenkins.getPluginManager().getPlugin("bitbucket-server-scm-filter-aged-refs");
+        assertEquals("Age Branch Filter", plugin.getDisplayName());
+        assertEquals(
+                "https://github.com/AndreasSchoenfeldUser/Jenkins-Age-Branch-Filter-Plugin", plugin.getUrl());
     }
 
     @Test

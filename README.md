@@ -1,4 +1,4 @@
-# Bitbucket Server Aged References SCM Filter
+# Age Branch Filter
 
 Jenkins-Plugin, das Branches, Pull Requests und Tags nach dem Alter ihres letzten Commits filtert. Es ergänzt die Branch Source **Bitbucket server** aus dem Atlassian-Plugin *Bitbucket Server Integration* (`atlassian-bitbucket-server-integration`).
 
@@ -14,7 +14,7 @@ Jenkins-Plugin, das Branches, Pull Requests und Tags nach dem Alter ihres letzte
 mvn clean verify
 ```
 
-Die Datei `target/bitbucket-server-scm-filter-aged-refs.hpi` unter **Manage Jenkins > Plugins > Advanced settings > Deploy Plugin** hochladen und Jenkins neu starten.
+Die Datei `target/bitbucket-server-scm-filter-aged-refs.hpi` unter **Manage Jenkins > Plugins > Advanced settings > Deploy Plugin** hochladen und Jenkins neu starten. Unter **Installed plugins** steht das Plugin danach als **Age Branch Filter** mit einem Link auf dieses Repository.
 
 Für einen lokalen Test startet `mvn hpi:run` eine Jenkins-Instanz mit dem Plugin.
 
