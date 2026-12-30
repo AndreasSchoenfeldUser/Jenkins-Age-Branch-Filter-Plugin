@@ -19,7 +19,8 @@
 
 - [x] **3.1 Testinstanz.** Plugin installieren, Job mit Source „Bitbucket server“ anlegen, Scan-Log prüfen.
   Ergebnis: am 30.12.2026 mit einem lokalen Bitbucket Server 8.19.24 und Jenkins 2.492.3 geprüft.
-- [ ] **3.2 Webhook.** Neuer Commit auf einem ausgeschlossenen Branch: Der Job erscheint wieder.
+- [x] **3.2 Webhook.** Neuer Commit auf einem ausgeschlossenen Branch: Der Job erscheint wieder.
+  Ergebnis: am 30.12.2026 mit derselben Testumgebung wie 3.1 geprüft, sowohl für einen entfernten als auch für einen deaktivierten Job.
 - [ ] **3.3 Laufzeit.** Dauer des ersten und zweiten Scans im größten Repository festhalten.
 
 ## Phase 4: Betrieb

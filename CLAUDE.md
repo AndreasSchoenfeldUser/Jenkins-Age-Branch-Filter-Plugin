@@ -13,9 +13,9 @@ Geprüft: `mvn clean verify` mit JDK 17, 21 und 25 (Jenkins 2.492.3, Bitbucket S
 
 Das `Jenkinsfile` lief in einer Jenkins-Testinstanz unter macOS mit Git-Checkout, je einmal erfolgreich und mit fehlschlagendem Test.
 
-Mit einem lokalen Bitbucket Server 8.19.24 geprüft: Installation der `.hpi`, Scan mit Branches, Pull Requests und Tags, Cache beim zweiten Scan, Deaktivieren und Entfernen verwaister Jobs. Bitbucket 8.19 startet nur mit Git unter 2.51.
+Mit einem lokalen Bitbucket Server 8.19.24 geprüft: Installation der `.hpi`, Scan mit Branches, Pull Requests und Tags, Cache beim zweiten Scan, Deaktivieren und Entfernen verwaister Jobs. Über Webhooks: Rückkehr entfernter und deaktivierter Jobs nach einem neuen Commit (Branch und Pull Request), Ausschluss alter Commits, gelöschte Branches. Bitbucket 8.19 startet nur mit Git unter 2.51.
 
-Noch nicht geprüft: `Jenkinsfile` auf einem Linux-Agent, Webhook-Events und Laufzeit in einem großen Repository. Diesen Abschnitt aktualisieren, sobald sich daran etwas ändert.
+Noch nicht geprüft: `Jenkinsfile` auf einem Linux-Agent und Laufzeit in einem großen Repository. Diesen Abschnitt aktualisieren, sobald sich daran etwas ändert.
 
 ## Befehle
 

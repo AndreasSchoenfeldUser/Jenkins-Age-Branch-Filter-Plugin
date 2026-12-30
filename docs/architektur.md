@@ -8,7 +8,7 @@
 4. Für jede Referenz ruft `SCMSourceRequest.process` die Filter auf. Namensfilter der SCM API laufen als Prefilter zuerst und sparen damit REST-Abfragen.
 5. Ausgeschlossene Referenzen meldet die Source nicht an Jenkins. Nach einem vollständigen Scan greift die Orphaned Item Strategy.
 
-Webhook-Events durchlaufen denselben Weg, jedoch nur für die betroffenen Referenzen.
+Webhook-Events durchlaufen denselben Weg, jedoch nur für die betroffenen Referenzen. Ein Event legt Jobs an oder aktiviert sie wieder, deaktiviert oder entfernt aber keine; das geschieht erst beim nächsten vollständigen Scan. Ausschlüsse durch Events stehen im Log unter „Multibranch Pipeline Events“ statt im Scan-Log.
 
 ## Klassen
 
