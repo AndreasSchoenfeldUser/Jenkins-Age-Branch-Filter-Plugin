@@ -13,7 +13,7 @@
 
     <groupId>io.jenkins.plugins</groupId>
     <artifactId>bitbucket-server-scm-filter-aged-refs</artifactId>
-    <version>1.1.0-SNAPSHOT</version>
+    <version>1.0.1</version>
     <packaging>hpi</packaging>
 
     <name>Age Branch Filter</name>
@@ -31,7 +31,7 @@
         <connection>scm:git:https://github.com/AndreasSchoenfeldUser/Jenkins-Age-Branch-Filter-Plugin.git</connection>
         <developerConnection>scm:git:https://github.com/AndreasSchoenfeldUser/Jenkins-Age-Branch-Filter-Plugin.git</developerConnection>
         <url>https://github.com/AndreasSchoenfeldUser/Jenkins-Age-Branch-Filter-Plugin</url>
-        <tag>HEAD</tag>
+        <tag>v1.0.1</tag>
     </scm>
 
     <properties>
