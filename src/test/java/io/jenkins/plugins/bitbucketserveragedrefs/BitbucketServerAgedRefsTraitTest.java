@@ -8,7 +8,10 @@ import com.atlassian.bitbucket.jenkins.internal.scm.BitbucketSCMSource;
 import hudson.model.Items;
 import java.util.List;
 import jenkins.branch.BranchSource;
+import jenkins.scm.api.trait.SCMSourceTrait;
+import org.htmlunit.html.HtmlElementUtil;
 import org.htmlunit.html.HtmlForm;
+import org.htmlunit.html.HtmlPage;
 import org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject;
 import org.junit.Rule;
 import org.junit.Test;
@@ -68,12 +71,30 @@ public class BitbucketServerAgedRefsTraitTest {
         assertEquals("", reloadTrait(project).getAlwaysKeep());
     }
 
+    @Test
+    public void newBehaviourStartsWithDefaults() throws Exception {
+        HtmlForm form = openForm(createProject());
+        HtmlElementUtil.click(form.getFirstByXPath(
+                "//div[@descriptorid='" + BitbucketSCMSource.class.getName() + "']//button[@suffix='traits']"));
+        HtmlPage page = (HtmlPage) form.getPage();
+        HtmlElementUtil.click(page.getFirstByXPath(
+                "//button[contains(@class,'jenkins-dropdown__item') and contains(.,'Filter by ref age')]"));
+
+        assertEquals("30", form.getInputByName("_.retentionDays").getValue());
+        assertTrue(form.getInputByName("_.filterBranches").isChecked());
+        assertFalse(form.getInputByName("_.filterPullRequests").isChecked());
+        assertFalse(form.getInputByName("_.filterTags").isChecked());
+        assertEquals(
+                BitbucketServerAgedRefsTrait.DescriptorImpl.DEFAULT_ALWAYS_KEEP,
+                form.getInputByName("_.alwaysKeep").getValue());
+    }
+
     /** Ohne konfigurierten Bitbucket-Server führt die Source keine REST-Abfragen aus. */
-    private WorkflowMultiBranchProject createProject(BitbucketServerAgedRefsTrait trait) throws Exception {
+    private WorkflowMultiBranchProject createProject(SCMSourceTrait... traits) throws Exception {
         WorkflowMultiBranchProject project = j.createProject(WorkflowMultiBranchProject.class);
         project.getSourcesList()
                 .add(new BranchSource(
-                        new BitbucketSCMSource("source", null, null, List.of(trait), "PROJ", "repo", null, null)));
+                        new BitbucketSCMSource("source", null, null, List.of(traits), "PROJ", "repo", null, null)));
         project.save();
         return project;
     }

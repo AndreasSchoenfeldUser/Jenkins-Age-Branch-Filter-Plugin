@@ -80,10 +80,17 @@ public class BitbucketServerAgedRefsTrait extends SCMSourceTrait {
 
     @Override
     protected void decorateContext(SCMSourceContext<?, ?> context) {
-        if (retentionDays < 1 || !(context instanceof BitbucketSCMSourceContext)) {
+        if (!(context instanceof BitbucketSCMSourceContext)) {
             return;
         }
         BitbucketSCMSourceContext bitbucketContext = (BitbucketSCMSourceContext) context;
+        if (retentionDays < 1) {
+            bitbucketContext
+                    .getTaskListener()
+                    .getLogger()
+                    .printf("Age filter: invalid maximum age of %d days, filter is not applied%n", retentionDays);
+            return;
+        }
 
         // Verwendet Server-Konfiguration und Credentials der Branch Source.
         Optional<BitbucketClientFactory> clientFactory = ExtensionList.lookupSingleton(

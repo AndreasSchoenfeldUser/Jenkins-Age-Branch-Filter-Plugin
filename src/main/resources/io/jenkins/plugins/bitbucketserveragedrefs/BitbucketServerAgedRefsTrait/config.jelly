@@ -13,6 +13,6 @@
     <f:checkbox title="${%Filter tags}"/>
   </f:entry>
   <f:entry title="${%Always keep}" field="alwaysKeep">
-    <f:textbox default="${instance == null ? descriptor.defaultAlwaysKeep : ''}"/>
+    <f:textbox default="${descriptor.defaultAlwaysKeep}"/>
   </f:entry>
 </j:jelly>
