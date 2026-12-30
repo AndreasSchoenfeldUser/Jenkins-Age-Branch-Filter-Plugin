@@ -1,0 +1,2 @@
+<?jelly escape-by-default="true"?>
+<div>Filters branches, pull requests and tags by commit age for the Bitbucket Server Integration plugin.</div>

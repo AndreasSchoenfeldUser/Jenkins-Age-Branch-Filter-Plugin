@@ -1,0 +1,18 @@
+<?jelly escape-by-default='true'?>
+<j:jelly xmlns:j="jelly:core" xmlns:f="/lib/form">
+  <f:entry title="${%Maximum age in days}" field="retentionDays">
+    <f:number clazz="required positive-number" min="1" default="30"/>
+  </f:entry>
+  <f:entry field="filterBranches">
+    <f:checkbox title="${%Filter branches}" default="true"/>
+  </f:entry>
+  <f:entry field="filterPullRequests">
+    <f:checkbox title="${%Filter pull requests}"/>
+  </f:entry>
+  <f:entry field="filterTags">
+    <f:checkbox title="${%Filter tags}"/>
+  </f:entry>
+  <f:entry title="${%Always keep}" field="alwaysKeep">
+    <f:textbox default="${instance == null ? descriptor.defaultAlwaysKeep : ''}"/>
+  </f:entry>
+</j:jelly>

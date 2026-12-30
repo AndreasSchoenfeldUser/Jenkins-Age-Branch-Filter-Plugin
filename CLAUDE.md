@@ -1,0 +1,57 @@
+# CLAUDE.md
+
+Jenkins-Plugin, das Branches, Pull Requests und Tags nach dem Alter ihres letzten Commits filtert. Es erweitert die Branch Source **Bitbucket server** des Atlassian-Plugins `atlassian-bitbucket-server-integration`. Für die Source **Bitbucket** (`cloudbees-bitbucket-branch-source`) gibt es bereits `bitbucket-scm-filter-aged-refs`; sie ist nicht Ziel dieses Projekts.
+
+Vor Änderungen lesen:
+
+- `docs/architektur.md`: Ablauf, Klassen, Entscheidungen, verwendete Fremdklassen
+- `docs/aufgaben.md`: offene Aufgaben mit Abnahmekriterien
+
+## Stand
+
+Geprüft: `mvn clean verify` mit JDK 21 und JDK 25 (Jenkins 2.492.3, Bitbucket Server Integration 6.0.2) einschließlich Enforcer und SpotBugs, 17 Tests (8 Filterlogik, 3 mit Jenkins-Instanz für Registrierung und Formular, 6 generierte aus `InjectedTest`), ein Durchlauf mit dem Atlassian-Client gegen einen simulierten Server. Mit JDK 27 bricht der Build im `maven-license-plugin` ab („Unsupported class file major version 71“).
+
+Noch nicht geprüft: Eingabeprüfung von `retentionDays` und Scan in einer laufenden Jenkins-Instanz. Diesen Abschnitt aktualisieren, sobald sich daran etwas ändert.
+
+## Befehle
+
+```bash
+mvn clean verify                                 # Build, alle Tests, SpotBugs, .hpi in target/
+mvn test -Dtest=AgedRefsSCMHeadFilterTest        # nur Filterlogik
+mvn test -Dtest=BitbucketServerAgedRefsTraitTest # Registrierung in Jenkins
+mvn hpi:run                                      # lokales Jenkins unter http://localhost:8080/jenkins/
+mvn dependency:tree                              # bei Versionskonflikten
+```
+
+Voraussetzungen: JDK 17 oder 21, Maven 3.9, Zugriff auf `repo.jenkins-ci.org`.
+
+## Regeln, die nicht verletzt werden dürfen
+
+1. **Im Zweifel behalten.** Lässt sich das Alter nicht ermitteln, wird die Referenz nicht ausgeschlossen. Ein falscher Ausschluss kann dazu führen, dass Jenkins Jobs samt Build-Historie löscht.
+2. **Keine Exception aus `isExcluded`** wegen einer fehlgeschlagenen Abfrage. Das Atlassian-Plugin überspringt bei einer `IOException` die Referenz, was wie ein Ausschluss wirkt.
+3. **Nur lesend.** Das Plugin ändert oder löscht nichts in Bitbucket.
+4. **Keine Credentials im Log** und keine eigene Credentials-Verwaltung. Es gelten die der Branch Source.
+5. **Konfiguration bleibt kompatibel.** Felder von `BitbucketServerAgedRefsTrait` stehen in der `config.xml` der Jobs. Nach dem ersten Release weder umbenennen noch entfernen, ohne `readResolve` und einen Test mit alter Konfiguration.
+6. **Jeder Ausschluss steht im Scan-Log** mit Name und Commit-Datum.
+
+## Konventionen
+
+- Java 17, 4 Leerzeichen, kein Lombok, keine zusätzlichen Laufzeitabhängigkeiten ohne Rückfrage.
+- Kommentare und Dokumentation auf Deutsch, englische Fachbegriffe unverändert. Bezeichner, Log-Ausgaben und UI-Standardtexte auf Englisch, deutsche UI-Texte in `config_de.properties`.
+- Tests mit JUnit 4. Filterlogik ohne Jenkins über `CommitDateResolver` testen; `JenkinsRule` nur, wo eine Instanz nötig ist. Beim Hinzufügen von Verhalten zuerst den Test schreiben.
+- Neue Formularfelder benötigen `@DataBoundSetter`, einen Eintrag in `config.jelly`, die deutsche Übersetzung, die README-Tabelle und einen Test.
+- `doCheck…`- und `doFill…`-Methoden mit `@POST` versehen.
+
+## Bekannte Fallstricke
+
+- **Jelly-Standardwerte:** `f:textbox` ersetzt auch einen leeren gespeicherten Wert durch `default`. Deshalb wird `default` bei `alwaysKeep` nur gesetzt, wenn `instance == null` ist.
+- **Interne Klassen:** `com.atlassian.bitbucket.jenkins.internal` ist keine zugesicherte API. Signaturen im Quellcode der Version aus der `pom.xml` nachsehen, nicht annehmen: https://github.com/jenkinsci/atlassian-bitbucket-server-integration-plugin (Tag `atlassian-bitbucket-server-integration-<Version>`).
+- **Zeitstempel:** `BitbucketSCMHead.getUpdatedDate()` ist bei Branches und Tags `-1`, bei Pull Requests das Änderungsdatum des PR. Für das Alter ungeeignet.
+- **PR-Namen:** `head.getName()` liefert `PR-123`, der Source Branch steht in `getOriginName()`.
+
+## Arbeitsweise
+
+- Aufgaben einzeln in der Reihenfolge von `docs/aufgaben.md` bearbeiten und dort abhaken.
+- Eine Aufgabe ist erst fertig, wenn `mvn clean verify` fehlerfrei läuft. Schlägt ein Test fehl, die Ursache beheben, nicht den Test abschwächen.
+- Nicht ausgeführte Prüfungen ausdrücklich nennen.
+- Commit, Push und Release nur nach Aufforderung.
