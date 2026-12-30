@@ -26,7 +26,8 @@
 ## Phase 4: Betrieb
 
 - [x] **4.1 CI.** `Jenkinsfile` als Declarative Pipeline auf einem Linux-Agent: Build, Testergebnisse, `.hpi` archivieren.
-- [ ] **4.2 Version 1.0.0** nach Abschluss der Phasen 1 bis 3.
+- [x] **4.2 Version 1.0.0** nach Abschluss der Phasen 1 bis 3.
+  Ergebnis: am 30.12.2026 veröffentlicht, auf Entscheidung des Maintainers vor Aufgabe 3.3.
 
 ## Ideen, erst nach Rückfrage umsetzen
 
