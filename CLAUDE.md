@@ -9,11 +9,13 @@ Vor Änderungen lesen:
 
 ## Stand
 
-Geprüft: `mvn clean verify` mit JDK 21 und JDK 25 (Jenkins 2.492.3, Bitbucket Server Integration 6.0.2) einschließlich Enforcer und SpotBugs, 25 Tests (8 Filterlogik, 3 Eingabeprüfung, 4 mit Jenkins-Instanz für Registrierung und Formular, 4 mit vollständigen Scans gegen einen simulierten Bitbucket Server, auch für alternde Branches, 6 generierte aus `InjectedTest`). Mit JDK 27 bricht der Build im `maven-license-plugin` ab („Unsupported class file major version 71“).
+Geprüft: `mvn clean verify` mit JDK 17, 21 und 25 (Jenkins 2.492.3, Bitbucket Server Integration 6.0.2) einschließlich Enforcer und SpotBugs, 25 Tests (8 Filterlogik, 3 Eingabeprüfung, 4 mit Jenkins-Instanz für Registrierung und Formular, 4 mit vollständigen Scans gegen einen simulierten Bitbucket Server, auch für alternde Branches, 6 generierte aus `InjectedTest`). Mit JDK 27 bricht der Build im `maven-license-plugin` ab („Unsupported class file major version 71“).
 
 Das `Jenkinsfile` lief in einer Jenkins-Testinstanz unter macOS mit Git-Checkout, je einmal erfolgreich und mit fehlschlagendem Test.
 
-Noch nicht geprüft: `Jenkinsfile` auf einem Linux-Agent, Webhook-Events und Betrieb mit einem echten Bitbucket Server. Diesen Abschnitt aktualisieren, sobald sich daran etwas ändert.
+Mit einem lokalen Bitbucket Server 8.19.24 geprüft: Installation der `.hpi`, Scan mit Branches, Pull Requests und Tags, Cache beim zweiten Scan, Deaktivieren und Entfernen verwaister Jobs. Bitbucket 8.19 startet nur mit Git unter 2.51.
+
+Noch nicht geprüft: `Jenkinsfile` auf einem Linux-Agent, Webhook-Events und Laufzeit in einem großen Repository. Diesen Abschnitt aktualisieren, sobald sich daran etwas ändert.
 
 ## Befehle
 

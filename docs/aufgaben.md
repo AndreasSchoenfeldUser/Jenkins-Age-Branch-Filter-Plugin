@@ -17,7 +17,8 @@
 
 ## Phase 3: Test mit echtem Bitbucket (manuell)
 
-- [ ] **3.1 Testinstanz.** Plugin installieren, Job mit Source „Bitbucket server“ anlegen, Scan-Log prüfen.
+- [x] **3.1 Testinstanz.** Plugin installieren, Job mit Source „Bitbucket server“ anlegen, Scan-Log prüfen.
+  Ergebnis: am 30.12.2026 mit einem lokalen Bitbucket Server 8.19.24 und Jenkins 2.492.3 geprüft.
 - [ ] **3.2 Webhook.** Neuer Commit auf einem ausgeschlossenen Branch: Der Job erscheint wieder.
 - [ ] **3.3 Laufzeit.** Dauer des ersten und zweiten Scans im größten Repository festhalten.
 
