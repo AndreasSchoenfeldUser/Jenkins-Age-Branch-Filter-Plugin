@@ -3,7 +3,7 @@
 ## Ablauf eines Scans
 
 1. `BitbucketSCMSource.retrieve` erzeugt einen `BitbucketSCMSourceContext` und wendet alle Behaviours an.
-2. `BitbucketServerAgedRefsTrait.decorateContext` holt den REST-Client, berechnet den Stichtag und registriert den `AgedRefsSCMHeadFilter`.
+2. `BitbucketServerAgedRefsTrait.decorateContext` holt den REST-Client, berechnet den Stichtag und registriert den `AgedRefsSCMHeadFilter`. Bei einer Frist unter einem Tag oder fehlender Server-Konfiguration registriert er keinen Filter und schreibt den Grund ins Scan-Log.
 3. Die Discovery Traits des Atlassian-Plugins liefern Branches, Pull Requests und Tags.
 4. Für jede Referenz ruft `SCMSourceRequest.process` die Filter auf. Namensfilter der SCM API laufen als Prefilter zuerst und sparen damit REST-Abfragen.
 5. Ausgeschlossene Referenzen meldet die Source nicht an Jenkins. Nach einem vollständigen Scan greift die Orphaned Item Strategy.

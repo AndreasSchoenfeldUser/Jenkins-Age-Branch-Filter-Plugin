@@ -9,9 +9,11 @@ Vor Änderungen lesen:
 
 ## Stand
 
-Geprüft: `mvn clean verify` mit JDK 21 und JDK 25 (Jenkins 2.492.3, Bitbucket Server Integration 6.0.2) einschließlich Enforcer und SpotBugs, 17 Tests (8 Filterlogik, 3 mit Jenkins-Instanz für Registrierung und Formular, 6 generierte aus `InjectedTest`), ein Durchlauf mit dem Atlassian-Client gegen einen simulierten Server. Mit JDK 27 bricht der Build im `maven-license-plugin` ab („Unsupported class file major version 71“).
+Geprüft: `mvn clean verify` mit JDK 21 und JDK 25 (Jenkins 2.492.3, Bitbucket Server Integration 6.0.2) einschließlich Enforcer und SpotBugs, 25 Tests (8 Filterlogik, 3 Eingabeprüfung, 4 mit Jenkins-Instanz für Registrierung und Formular, 4 mit vollständigen Scans gegen einen simulierten Bitbucket Server, auch für alternde Branches, 6 generierte aus `InjectedTest`). Mit JDK 27 bricht der Build im `maven-license-plugin` ab („Unsupported class file major version 71“).
 
-Noch nicht geprüft: Eingabeprüfung von `retentionDays` und Scan in einer laufenden Jenkins-Instanz. Diesen Abschnitt aktualisieren, sobald sich daran etwas ändert.
+Das `Jenkinsfile` lief in einer Jenkins-Testinstanz unter macOS mit Git-Checkout, je einmal erfolgreich und mit fehlschlagendem Test.
+
+Noch nicht geprüft: `Jenkinsfile` auf einem Linux-Agent, Webhook-Events und Betrieb mit einem echten Bitbucket Server. Diesen Abschnitt aktualisieren, sobald sich daran etwas ändert.
 
 ## Befehle
 
@@ -44,7 +46,7 @@ Voraussetzungen: JDK 17 oder 21, Maven 3.9, Zugriff auf `repo.jenkins-ci.org`.
 
 ## Bekannte Fallstricke
 
-- **Jelly-Standardwerte:** `f:textbox` ersetzt auch einen leeren gespeicherten Wert durch `default`. Deshalb wird `default` bei `alwaysKeep` nur gesetzt, wenn `instance == null` ist.
+- **Jelly-Standardwerte:** `f:textbox` verwendet `default` nur, wenn der gespeicherte Wert `null` ist; ein Leerstring bleibt leer (geprüft mit Jenkins 2.492.3). `getAlwaysKeep()` darf deshalb für ein geleertes Feld nicht `null` liefern.
 - **Interne Klassen:** `com.atlassian.bitbucket.jenkins.internal` ist keine zugesicherte API. Signaturen im Quellcode der Version aus der `pom.xml` nachsehen, nicht annehmen: https://github.com/jenkinsci/atlassian-bitbucket-server-integration-plugin (Tag `atlassian-bitbucket-server-integration-<Version>`).
 - **Zeitstempel:** `BitbucketSCMHead.getUpdatedDate()` ist bei Branches und Tags `-1`, bei Pull Requests das Änderungsdatum des PR. Für das Alter ungeeignet.
 - **PR-Namen:** `head.getName()` liefert `PR-123`, der Source Branch steht in `getOriginName()`.

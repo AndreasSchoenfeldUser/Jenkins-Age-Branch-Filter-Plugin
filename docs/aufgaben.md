@@ -10,10 +10,10 @@
 
 - [x] **2.1 Formular.** Test mit `JenkinsRule`: Multibranch-Job mit dem Behaviour speichern, erneut laden und alle fünf Felder vergleichen.
   Abnahme: Auch ein geleertes Feld „Always keep“ bleibt nach dem Speichern leer.
-- [ ] **2.2 Eingabeprüfung.** Test für `doCheckRetentionDays` mit `30`, `0`, `-1`, leerem Wert und Text.
-- [ ] **2.3 Vollständiger Scan.** Test mit `JenkinsRule` und simuliertem Bitbucket Server über HTTP. Fälle: neuer Branch, alter Branch, geschützter alter Branch, HTTP 404 und 500 bei der Commit-Abfrage, alter Pull Request, alter Tag.
+- [x] **2.2 Eingabeprüfung.** Test für `doCheckRetentionDays` mit `30`, `0`, `-1`, leerem Wert und Text.
+- [x] **2.3 Vollständiger Scan.** Test mit `JenkinsRule` und simuliertem Bitbucket Server über HTTP. Fälle: neuer Branch, alter Branch, geschützter alter Branch, HTTP 404 und 500 bei der Commit-Abfrage, alter Pull Request, alter Tag.
   Abnahme: Nur die erwarteten Jobs existieren; ein zweiter Scan fragt bekannte Commits nicht erneut ab.
-- [ ] **2.4 Alternder Branch.** Ein vorhandener Job wird nach Überschreiten der Frist beim nächsten Scan deaktiviert oder gemäß Orphaned Item Strategy entfernt.
+- [x] **2.4 Alternder Branch.** Ein vorhandener Job wird nach Überschreiten der Frist beim nächsten Scan deaktiviert oder gemäß Orphaned Item Strategy entfernt.
 
 ## Phase 3: Test mit echtem Bitbucket (manuell)
 
@@ -23,7 +23,7 @@
 
 ## Phase 4: Betrieb
 
-- [ ] **4.1 CI.** `Jenkinsfile` als Declarative Pipeline auf einem Linux-Agent: Build, Testergebnisse, `.hpi` archivieren.
+- [x] **4.1 CI.** `Jenkinsfile` als Declarative Pipeline auf einem Linux-Agent: Build, Testergebnisse, `.hpi` archivieren.
 - [ ] **4.2 Version 1.0.0** nach Abschluss der Phasen 1 bis 3.
 
 ## Ideen, erst nach Rückfrage umsetzen
